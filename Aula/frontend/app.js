@@ -1,5 +1,5 @@
 // Após publicar a API, troque pela URL pública do Render (sem barra final).
-const API_BASE_URL = "http://localhost:3000";
+const API_BASE_URL = "https://sistema-qk78.onrender.com";
 const form=document.querySelector("#task-form"),list=document.querySelector("#task-list"),feedback=document.querySelector("#feedback"),counter=document.querySelector("#counter"),connection=document.querySelector("#connection");
 async function api(path,options={}){const response=await fetch(`${API_BASE_URL}${path}`,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const data=await response.json();if(!response.ok)throw new Error(data?.error||`Erro HTTP ${response.status}`);return data;}
 function message(text,error=false){feedback.textContent=text;feedback.style.color=error?"#a32c2c":"#168451";}
