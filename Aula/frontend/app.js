@@ -1,0 +1,16 @@
+// Após publicar a API, troque pela URL pública do Render (sem barra final).
+const API_BASE_URL = "http://localhost:3000";
+const form=document.querySelector("#task-form"),list=document.querySelector("#task-list"),feedback=document.querySelector("#feedback"),counter=document.querySelector("#counter"),connection=document.querySelector("#connection");
+async function api(path,options={}){const response=await fetch(`${API_BASE_URL}${path}`,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const data=await response.json();if(!response.ok)throw new Error(data?.error||`Erro HTTP ${response.status}`);return data;}
+function message(text,error=false){feedback.textContent=text;feedback.style.color=error?"#a32c2c":"#168451";}
+async function check(){try{await api("/health");connection.textContent="API conectada";connection.classList.remove("error");}catch{connection.textContent="API indisponível";connection.classList.add("error");}}
+function taskCard(task){const article=document.createElement("article");article.className=`task${task.completed?" done":""}`;const main=document.createElement("div");main.className="task-main";const h=document.createElement("h3");h.textContent=task.title;const p=document.createElement("p");p.textContent=task.description||"Sem descrição";main.append(h,p);const actions=document.createElement("div");actions.className="task-actions";
+const button=(label,cls,fn)=>{const b=document.createElement("button");b.textContent=label;b.className=cls;b.addEventListener("click",fn);return b;};
+actions.append(button(task.completed?"Reabrir":"Concluir","secondary",()=>update(task.id,{completed:!task.completed})));
+actions.append(button("Editar","secondary",async()=>{const title=prompt("Novo título:",task.title);if(title===null)return;const description=prompt("Nova descrição:",task.description);if(description===null)return;await update(task.id,{title,description});}));
+actions.append(button("Excluir","danger",()=>{if(confirm(`Excluir "${task.title}"?`))remove(task.id);}));article.append(main,actions);return article;}
+async function load(){try{const tasks=await api("/api/tasks");list.replaceChildren();counter.textContent=`${tasks.length} ${tasks.length===1?"tarefa":"tarefas"}`;if(!tasks.length){const p=document.createElement("p");p.className="empty";p.textContent="Nenhuma tarefa cadastrada. Adicione a primeira!";list.append(p);return;}tasks.forEach(t=>list.append(taskCard(t)));}catch(e){list.innerHTML='<p class="empty">Não foi possível carregar. Verifique a API e sua URL.</p>';message(e.message,true);}}
+async function update(id,changes){try{await api(`/api/tasks/${id}`,{method:"PUT",body:JSON.stringify(changes)});message("Tarefa atualizada.");await load();}catch(e){message(e.message,true);}}
+async function remove(id){try{await api(`/api/tasks/${id}`,{method:"DELETE"});message("Tarefa excluída.");await load();}catch(e){message(e.message,true);}}
+form.addEventListener("submit",async e=>{e.preventDefault();const d=new FormData(form);try{await api("/api/tasks",{method:"POST",body:JSON.stringify({title:d.get("title"),description:d.get("description")})});form.reset();message("Tarefa cadastrada!");await load();}catch(err){message(err.message,true);}});
+check();load();

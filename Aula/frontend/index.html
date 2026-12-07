@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Organiza — Tarefas</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="container">
+<header class="top"><div><p class="eyebrow">PROJETO FULL STACK</p><h1>Organiza<span>.</span></h1><p class="subtitle">Gerenciador de tarefas conectado a uma API Node.js</p></div><span id="connection" class="status">Verificando API...</span></header>
+<section class="panel"><h2>Adicionar tarefa</h2><form id="task-form"><label for="title">Título</label><input id="title" name="title" maxlength="100" placeholder="Ex.: Preparar apresentação" required><label for="description">Descrição (opcional)</label><textarea id="description" name="description" rows="2" maxlength="300" placeholder="Detalhes da atividade"></textarea><button type="submit">Adicionar tarefa</button></form><p id="feedback" class="feedback" role="status"></p></section>
+<section><div class="section-heading"><div><p class="eyebrow">SEU PAINEL</p><h2>Minhas tarefas</h2></div><span id="counter" class="counter">0 tarefas</span></div><div id="task-list" class="task-list"><p class="empty">Carregando...</p></div></section>
+<footer>Front-end HTML, CSS e JavaScript · Back-end Node.js + Express</footer></main><script src="app.js"></script></body></html>
